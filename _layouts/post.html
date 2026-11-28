@@ -1,0 +1,34 @@
+---
+layout: default
+---
+<article class="wrap post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.description %}<p class="post-dek">{{ page.description }}</p>{% endif %}
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span aria-hidden="true">&middot;</span>
+      {% assign words = content | number_of_words %}
+      {% assign minutes = words | divided_by: 220 | plus: 1 %}
+      <span>{{ minutes }} min read</span>
+    </p>
+    {% if page.tags.size > 0 %}
+    <p class="post-tags">
+      {% for tag in page.tags %}
+        {% assign topic = site.data.topics | where: "slug", tag | first %}
+        {% if topic %}
+          <a class="tag" href="{{ '/topics/' | append: topic.slug | append: '/' | relative_url }}">{{ topic.name }}</a>
+        {% endif %}
+      {% endfor %}
+    </p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    <a href="{{ '/' | relative_url }}">All posts</a>
+  </footer>
+</article>

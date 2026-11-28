@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<section class="masthead">
+  <div class="wrap">
+    <div class="boundary">
+      <h1 class="masthead-title">{{ site.title }}</h1>
+      <p class="masthead-tagline">{{ site.tagline }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="posts">
+  <h2 class="section-title">Latest posts</h2>
+  {% if site.posts.size > 0 %}
+    {% include post-list.html posts=site.posts %}
+  {% else %}
+    <div class="empty">
+      <p class="empty-title">No posts yet.</p>
+      <p>The first one is on its way. In the meantime, <a href="{{ '/about/' | relative_url }}">read about the author</a> or <a href="{{ '/feed.xml' | relative_url }}">subscribe by RSS</a> to get new posts as they appear.</p>
+    </div>
+  {% endif %}
+</section>
+
+<section class="wrap section" id="topics">
+  <h2 class="section-title">Topics</h2>
+  <ul class="topic-list">
+    {% for topic in site.data.topics %}
+    <li>
+      <a class="topic-link" href="{{ '/topics/' | append: topic.slug | append: '/' | relative_url }}">
+        <span class="topic-name">{{ topic.name }}</span>
+        <span class="topic-blurb">{{ topic.blurb }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

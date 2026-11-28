@@ -1,0 +1,15 @@
+{% comment %}
+  Usage: {% include post-list.html posts=some_array %}
+  Renders a dated list of posts, or nothing if the array is empty.
+{% endcomment %}
+<ol class="post-list">
+  {% for post in include.posts %}
+  <li class="post-row">
+    <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <div class="post-row-body">
+      <h3 class="post-row-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <p class="post-row-excerpt">{{ post.description | default: post.excerpt | strip_html | truncate: 180 }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ol>

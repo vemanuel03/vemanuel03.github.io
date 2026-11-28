@@ -1,0 +1,42 @@
+# Site settings. Edit the values here to rename or retag the whole blog.
+title: Trust Boundary
+tagline: Cybersecurity, AI, and the ethical questions where they meet.
+description: A blog about cybersecurity, artificial intelligence, and the ethical dilemmas that come with using AI.
+lang: en
+timezone: America/Puerto_Rico
+
+# The address GitHub Pages serves this site from.
+# If you later add a custom domain, change url and add a CNAME file.
+url: https://vemanuel03.github.io
+baseurl: ""
+
+author:
+  name: Víctor E. Rivera Castro
+
+# Optional: fill in to show links in the footer and About page.
+social:
+  github: vemanuel03
+  linkedin: ""
+
+permalink: /posts/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  toc_levels: 2..3
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - _templates
+  - vendor
+  - node_modules

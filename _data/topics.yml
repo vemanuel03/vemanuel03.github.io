@@ -1,0 +1,10 @@
+# The three topics of the blog. The slug must match the tag you put in a post's front matter.
+- slug: cybersecurity
+  name: Cybersecurity
+  blurb: Threats, controls, and the habits that keep systems and people safe.
+- slug: ai
+  name: AI
+  blurb: How AI systems work in practice, how they fail, and how to secure them.
+- slug: ethics
+  name: AI ethics
+  blurb: Fairness, accountability, and the hard calls when AI meets real decisions.

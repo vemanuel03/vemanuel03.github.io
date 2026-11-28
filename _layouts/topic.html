@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign topic = site.data.topics | where: "slug", page.topic | first %}
+{% assign topic_posts = site.posts | where_exp: "p", "p.tags contains page.topic" %}
+<article class="wrap post">
+  <header class="post-header">
+    <h1 class="post-title">{{ topic.name }}</h1>
+    <p class="post-dek">{{ topic.blurb }}</p>
+  </header>
+
+  {% if topic_posts.size > 0 %}
+    {% include post-list.html posts=topic_posts %}
+  {% else %}
+    <div class="empty">
+      <p class="empty-title">Nothing under {{ topic.name }} yet.</p>
+      <p>Posts on this topic will show up here. <a href="{{ '/' | relative_url }}">Back to all posts</a>.</p>
+    </div>
+  {% endif %}
+</article>
